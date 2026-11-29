@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 - 2026-11-29
+
+### Fixes
+- Contrast: the panel's cards stand out from the page with a deeper soft shadow (raised cards with a thin edge in a dark theme) and their rows from the cards, as in the other ha-* panels.
+
 ## 1.0.1 - 2026-11-27
 
 ### Fixes
