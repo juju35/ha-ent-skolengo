@@ -5,6 +5,7 @@
 ### Fixes
 - Translations: a card built before its language had loaded — masonry view, a view kept in cache, a cold start of the mobile app — is now redrawn in that language once it is in, attached to the page or not; a language file that fails to load is fetched again (after 1, 2, 4, 8 then 16 s); the language picked in Home Assistant is fetched at start-up as well as the page's. The visual editor's labels and options follow too.
 - Buttons follow the ha-* charter: outlined on a see-through face with no fill (day and period choices, the popup's Close button), the chosen one with an accent outline and accent text; the folded panel bar's active tab is outlined instead of filled; the overall average block uses the 10 px tile radius.
+- Folded top bar: the tab pills and the round buttons look as in the other ha-* panels — a thin grey outline at rest, the selected tab and the active button outlined in the accent (1.5 px) with the icon in the accent, without a tinted fill.
 
 ## 1.0.5 - 2026-12-10
 
