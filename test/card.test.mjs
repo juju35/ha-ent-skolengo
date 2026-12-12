@@ -535,3 +535,42 @@ test("mini editor: every option of the full card used by the detailed view, with
   for (const name of mini) assert.ok(pc.STRINGS.fr[name], name);
   assert.deepEqual(plain(pc.SkolengoMiniCardEditor.defaults), plain(pc.SkolengoCardEditor.defaults));
 });
+
+test("visual editor: schema and labels set again once the language's translations are in", () => {
+  // Until its file has loaded, a language reads the English texts (scripts/i18n-split.mjs).
+  const fr = { ...pc.STRINGS.fr };
+  for (const k of Object.keys(fr)) pc.STRINGS.fr[k] = pc.STRINGS.en[k];
+  try {
+    const ed = new pc.SkolengoCardEditor();
+    const config = { type: "custom:skolengo-card", language: "fr" };
+    ed.setConfig(config);
+    ed.hass = makeHass();
+    const form = ed._form;
+    const [schema, label] = [form.schema, form.computeLabel];
+    assert.equal(label({ name: "title" }), pc.STRINGS.en.title);
+    Object.assign(pc.STRINGS.fr, fr);
+    // The redraw the translations loader asks for once the file is in.
+    ed.setConfig(config);
+    assert.notEqual(form.schema, schema);
+    assert.notEqual(form.computeLabel, label);
+    assert.ok(JSON.stringify(form.schema).includes(JSON.stringify(fr.lang_auto)));
+    assert.equal(form.computeLabel({ name: "title" }), fr.title);
+  } finally {
+    Object.assign(pc.STRINGS.fr, fr);
+  }
+});
+
+test("charter: no filled button, the pressed one outlined in the accent colour, 10 px tiles", () => {
+  const card = render(pc.SkolengoCard);
+  const css = html(card).match(/<style>([\s\S]*?)<\/style>/g).join("\n");
+  const rule = (sel) => css.match(new RegExp(`(?:^|[}\\s])${sel.replace(/[.()[\]"]/g, "\\$&")} \\{([^}]*)\\}`))?.[1] ?? "";
+  assert.match(rule(".btn"), /background: transparent/);
+  assert.match(rule(".btn"), /border: 1px solid color-mix/);
+  assert.match(rule(".btn"), /border-radius: 18px/);
+  assert.doesNotMatch(rule('.btn[aria-pressed="true"]'), /background/);
+  assert.match(rule('.btn[aria-pressed="true"]'), /60%, transparent/);
+  assert.doesNotMatch(css, /\.daybar \.btn\[aria-pressed="true"\] \{[^}]*background/);
+  for (const sel of [".tile", ".overall"]) assert.match(rule(sel), /border-radius: 10px/, sel);
+  // The folded panel bar: its active tab pill is outlined, not filled.
+  assert.doesNotMatch(pc.skolengoPanel_FOLD_CSS.match(/\.pf-pill\[aria-selected="true"\] \{([^}]*)\}/)[1], /background/);
+});

@@ -96,6 +96,6 @@ const exportsOf = (sandbox) =>
     `({ STRINGS, esc, lang, intlLocale, parseNum, gradeClass, levelClass, roleOf, resolve, findStudents, studentName, keyOf, addDays, dayLabel, lessonState, sceneSvg, zoned, zoneOf, normLesson, homeworkOf, htmlText, isLunchBreak,
        SkolengoCard: customElements.get("skolengo-card"), SkolengoMiniCard: customElements.get("skolengo-mini-card"),
        SkolengoCardEditor: customElements.get("skolengo-card-editor"), SkolengoMiniCardEditor: customElements.get("skolengo-mini-card-editor"),
-       SkolengoPanel: customElements.get("skolengo-panel"), skolengoBadgeCount, skolengoPanelOf, window })`,
+       SkolengoPanel: customElements.get("skolengo-panel"), skolengoBadgeCount, skolengoPanelOf, skolengoPanel_FOLD_CSS, window })`,
     sandbox,
   );
