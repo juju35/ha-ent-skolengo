@@ -71,8 +71,6 @@ export class SkolengoEditorBase extends HTMLElement {
     const toggles = this.constructor.toggles;
     if (!this._form) {
       this._form = document.createElement("ha-form");
-      this._form.computeLabel = (s) => t(this._hass, this._config, s.name);
-      this._form.computeHelper = (s) => (s.name === "zoom" ? t(this._hass, this._config, "zoom_helper") : undefined);
       this._form.addEventListener("value-changed", (ev) => {
         ev.stopPropagation();
         const config = { ...ev.detail.value };
@@ -96,9 +94,14 @@ export class SkolengoEditorBase extends HTMLElement {
       this._dataFor = this._config;
       this._form.data = data;
     }
-    const deps = [lang(h, this._config), h.entities, h.devices];
+    // The translated texts are part of the key: once the language's translations have loaded after a first render in
+    // English, the schema and the label functions are set again, so that the form follows.
+    const texts = `${t(h, this._config, "title")}|${t(h, this._config, "lang_auto")}`;
+    const deps = [lang(h, this._config), texts, h.entities, h.devices];
     if (!this._schemaDeps || deps.some((d, i) => d !== this._schemaDeps[i])) {
       this._schemaDeps = deps;
+      this._form.computeLabel = (s) => t(this._hass, this._config, s.name);
+      this._form.computeHelper = (s) => (s.name === "zoom" ? t(this._hass, this._config, "zoom_helper") : undefined);
       this._form.schema = this._schema();
     }
   }
