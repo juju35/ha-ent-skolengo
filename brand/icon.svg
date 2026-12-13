@@ -1,8 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <rect x="8" y="8" width="240" height="240" rx="56" fill="#2f6fed"/>
-  <path d="M128 62L42 104l86 42 86-42z" fill="#fff"/>
-  <path d="M78 124v34c0 16 22 28 50 28s50-12 50-28v-34l-50 24z" fill="#fff"/>
-  <path d="M206 108v44" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
-  <circle cx="192" cy="192" r="40" fill="#f5b400" stroke="#2f6fed" stroke-width="8"/>
-  <path d="M172 192l13 13 26-27" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<defs><linearGradient id="ghaentskolengo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4CD07D"/><stop offset="1" stop-color="#1E9B52"/></linearGradient>
+<linearGradient id="shaentskolengo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<rect x="8" y="8" width="240" height="240" rx="56" fill="url(#ghaentskolengo)"/>
+<rect x="8" y="8" width="240" height="240" rx="56" fill="url(#shaentskolengo)"/>
+<g transform="translate(46 42) scale(5.1)" fill="#fff"><path d="M12,3L1,9L12,15L21,10.09V17H23V9M5,13.18V17.18L12,21L19,17.18V13.18L12,17L5,13.18Z"/></g>
+<circle cx="196" cy="196" r="46" fill="#fff"/>
+<circle cx="196" cy="196" r="39" fill="#1E9B52"/>
+<g transform="translate(175 175) scale(1.75)" fill="#fff"><path d="M19,19H5V8H19M19,3H18V1H16V3H8V1H6V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5A2,2 0 0,0 19,3M16.53,11.06L15.47,10L10.59,14.88L8.47,12.76L7.41,13.82L10.59,17L16.53,11.06Z"/></g>
 </svg>
