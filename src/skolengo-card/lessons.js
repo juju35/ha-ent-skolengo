@@ -463,11 +463,14 @@ export class SkolengoBase extends HTMLElement {
     const todays = lessonsOf(this._s(e.lessons_today), tz).filter((l) => !l.day || l.day === today);
     const next = lessonsOf(this._s(e.lessons_next_day), tz);
     const nextKey = next[0]?.day || addDays(today, 1);
-    return { today, todays, nextKey, next: nextKey === today ? [] : next };
+    // Infer a long gap only with a valid empty day and a known return. Keep ordinary weekends.
+    const schoolBreak = !!valid(this._s(e.lessons_today)) && !todays.length && nextKey > addDays(today, 3) && next.some((l) => !l.canceled);
+    return { today, todays, nextKey, next: nextKey === today ? [] : next, schoolBreak };
   }
 
   // The day the timetable opens on: today while a lesson is still to come or going on, else the next school day.
   _autoDay(days) {
+    if (days.schoolBreak) return "today";
     const t0 = now();
     return days.todays.some((l) => !l.canceled && Date.parse(l.end_at) > t0) ? "today" : "next";
   }
@@ -506,7 +509,10 @@ export class SkolengoBase extends HTMLElement {
     const next = this._nextLesson(s, days);
     const l = next.lesson;
     const lines = [];
-    if (l) {
+    if (days.schoolBreak && l) {
+      const when = `${dayLabel(tr, locale, days.nextKey)} · ${l.start_time || timeOf(l.start_at)}`;
+      lines.push(`<div class="line">${svgIcon("clock")}<span>${esc(when)}</span></div>`);
+    } else if (l) {
       const st = lessonState(l, now());
       const start = l.start_time || timeOf(l.start_at);
       const end = l.end_time || timeOf(l.end_at);
@@ -536,7 +542,7 @@ export class SkolengoBase extends HTMLElement {
       this._config.show_picture !== false
         ? `<div class="picture clickable" role="button" tabindex="0" aria-label="${esc(this._t(`scene_${state}`))}" data-entity="${esc(next.entity || s.entities.homework || "")}">${sceneSvg(state)}</div>`
         : "";
-    const subject = l ? l.lesson || "—" : this._t("no_more_lessons");
+    const subject = days.schoolBreak ? this._t("school_break") : l ? l.lesson || "—" : this._t("no_more_lessons");
     return `<div class="hero">${picture}<div class="info"><div class="big">${esc(subject)}</div>${lines.join("")}</div></div>`;
   }
 
