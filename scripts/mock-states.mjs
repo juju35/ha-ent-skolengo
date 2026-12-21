@@ -259,3 +259,11 @@ export const quiet = {
   ...at(AN, { evaluations: alexEvals.map((e) => ({ ...e, date: e.date.replace("2026-11-16", "2026-11-02") })) }),
   ...at(NEWS, { news: news.map((n) => ({ ...n, date: n.date.replace("2026-11-16", "2026-11-02") })) }),
 };
+
+// A school closure read from the calendars (school break, or public holiday), the homework done and nothing new.
+export const closed = (message, isPublic = false) => ({
+  ...homeworkDone,
+  ...quiet,
+  "calendar.vacances_scolaires": { entity_id: "calendar.vacances_scolaires", state: isPublic ? "off" : "on", attributes: isPublic ? {} : { message } },
+  "calendar.france": { entity_id: "calendar.france", state: isPublic ? "on" : "off", attributes: isPublic ? { message } : {} },
+});
