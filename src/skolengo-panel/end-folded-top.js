@@ -113,6 +113,7 @@ export class SkolengoPanel extends SkolengoCard {
     const folded = Boolean(this.hasAttribute?.("pf-folded"));
     this._html = html;
     this.shadowRoot.innerHTML = html;
+    this._schoolNotice();
     this._attachFold(folded);
     this._syncMenu();
     if (kept) this._restoreFocus(kept);
