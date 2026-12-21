@@ -119,6 +119,21 @@ test("the next school day, and show_canceled: false", () => {
   assert.match(html(card), /Life and Earth Sciences/);
 });
 
+test("a distant return is dated and stays accessible without opening it by default", () => {
+  const today = "sensor.skolengo_alex_moreau_emploi_du_temps_aujourd_hui";
+  const next = "sensor.skolengo_alex_moreau_emploi_du_temps_jour_suivant";
+  const card = render(pc.SkolengoCard, { device: "Alex Moreau" }, makeHass({
+    [today]: { ...states[today], state: "0", attributes: { lessons: [] } },
+    [next]: JSON.parse(JSON.stringify(states[next]).replaceAll("2026-11-18", "2027-01-04")),
+  }));
+  assert.match(html(card), /School break/);
+  assert.match(html(card), /January/);
+  assert.match(html(card), /aria-pressed="true">Today/);
+  assert.doesNotMatch(html(card), /Life and Earth Sciences/);
+  click(card, { action: "day", day: "next" });
+  assert.match(html(card), /Life and Earth Sciences/);
+});
+
 test("once the day is over, the timetable opens on the next school day", () => {
   const card = render(pc.SkolengoCard, { device: "Alex Moreau" }, makeHass(homeworkToDo));
   assert.match(html(card), /aria-pressed="true">Tomorrow/);
