@@ -9,6 +9,7 @@ import "./registries.js";
 import "./styles.js";
 import "./picture.js";
 import "./closure-scene.js";
+import "./school-room.js";
 import "./illustrated-header.js";
 import "./lessons.js";
 import "./full-card.js";
