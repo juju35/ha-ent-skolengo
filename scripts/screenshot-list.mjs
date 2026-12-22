@@ -24,9 +24,12 @@ export const shots = [
   ...both("mini-card-students", "skolengo-mini-card", 380, {}, { clicks: ['[data-action="student"][data-id="skolengo_sam"]'] }),
   // The mini card expanded by its detail button: the full card, at the full card's width.
   ...both("mini-card-zoom", "skolengo-mini-card", 460, ALEX, { clicks: ['[data-action="zoom"]'] }),
-  // The optional sidebar panel (its Today and Grades tabs), within the 1000 px viewport.
+  // The optional sidebar panel (one header per tab), within the 1000 px viewport.
   ...both("panel", "skolengo-panel", 960),
+  ...both("panel-timetable", "skolengo-panel", 960, {}, { clicks: ['[data-action="tab"][data-tab="timetable"]'] }),
+  ...both("panel-homework", "skolengo-panel", 960, {}, { clicks: ['[data-action="tab"][data-tab="homework"]'] }),
   ...both("panel-grades", "skolengo-panel", 960, ALEX, { clicks: ['[data-action="tab"][data-tab="grades"]'] }),
+  ...both("panel-school-life", "skolengo-panel", 960, {}, { clicks: ['[data-action="tab"][data-tab="school_life"]'] }),
   // On a phone, with the normal header and the tall one (`phone_header: tall`).
   ...both("phone", "skolengo-panel", 390, {}, { height: 520 }),
   ...both("phone-tall", "skolengo-panel", 390, { phone_header: "tall" }, { height: 520 }),
