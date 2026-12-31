@@ -12,6 +12,9 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-ent-skolengo/main/brand/icon.png" alt="Skolengo Card" width="120"></p>
 
+<p align="center">💛 <b>Free and open source.</b> Support my work with a coffee or a <a href="https://github.com/juju35/ha-ent-skolengo">star on GitHub ⭐</a><br>
+<a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
+
 <p align="center"><a href="https://github.com/infernalK/ha-skolengo"><img src="https://raw.githubusercontent.com/juju35/ha-ent-skolengo/main/images/skolengo.png" alt="Skolengo integration" height="40"></a></p>
 
 Lovelace cards for Home Assistant showing the school life of your children from **Skolengo**, the school ENT used by many French secondary schools: today's and the next school day's **timetable** (canceled lessons stand out), **homework** (done or to do), latest **grades** and **averages** per term, **skill-based evaluations** and **school life** (absences, late arrivals, exemptions, observations, punishments, school news), for one or several students. An optional **sidebar panel** shows the same on a full page.
